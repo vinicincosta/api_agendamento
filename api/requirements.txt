@@ -1,0 +1,9 @@
+Flask>=3.0,<4
+Flask-JWT-Extended>=4.6,<5
+flask-cors>=5.0
+SQLAlchemy>=2.0,<3
+PyMySQL>=1.1
+cryptography>=42
+python-dotenv>=1.0
+gunicorn>=22
+tzdata

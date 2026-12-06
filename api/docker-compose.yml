@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_DATABASE: agenda
+      MYSQL_USER: agenda
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina no .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: mysql+pymysql://agenda:${MYSQL_PASSWORD}@db:3306/agenda?charset=utf8mb4
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?defina no .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dados:
